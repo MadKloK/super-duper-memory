@@ -6,8 +6,11 @@ from blog import views
 app_name = 'blog'
 
 urlpatterns = [
-    path('fbv-index', views.indexView, name='fbv-index'),
+    # path('fbv-index', views.indexView, name='fbv-index'),
     # path('cbv-index', TemplateView.as_view(template_name='index.html', extra_context={'name': 'dadada'}))
-    path('cbv-index', views.IndexView.as_view(), name='cbv-view'),
-    path('go-to-index', RedirectView.as_view(pattern_name='blog:fbv-index'), name='redirect-to-index')
+    # path('cbv-index', views.IndexView.as_view(), name='cbv-view'),
+    # path('go-to-django', views.RedirectToDjango.as_view(), name='redirect-to-django'),
+    path('post/', views.PostListView.as_view(), name='post-list'),
+    path('post/<int:pk>/', views.PostDetailView.as_view(), name='post-detail')
+
 ]
