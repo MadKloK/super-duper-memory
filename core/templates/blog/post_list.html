@@ -11,6 +11,9 @@
         {% for post in posts %}
             <p>
                 <a href="{% url 'blog:post-detail' pk=post.id %}"> {{ post.id }} - {{ post.title }} </a>
+                <br>
+                <a href="{% url 'blog:post-update' pk=post.id %}"> edit </a>
+                <a href="{% url 'blog:post-delete' pk=post.id %}"> delete </a>
             </p>
             {% endfor %}
     </div>

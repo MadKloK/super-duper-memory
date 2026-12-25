@@ -8,8 +8,7 @@
 <body>
     <h1>{{ object.title }}</h1>
     <p>{{ object.content }}</p>
-    <p>Reporter: {{ object.reporter }}</p>
-    <p>Published: {{ object.pub_date|date }}</p>
-    <p>Date: {{ now|date }}</p>
+    <p>Author: {{ object.author }}</p>
+    <p>Published: {{ object.published_at|date }}</p>
 </body>
 </html>

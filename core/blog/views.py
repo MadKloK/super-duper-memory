@@ -1,9 +1,12 @@
-from django.shortcuts import render
-from django.views.generic import TemplateView, DetailView
+# from django.shortcuts import render
+from django.urls import reverse_lazy
+from django.views.generic import TemplateView, DetailView, FormView, CreateView, UpdateView, DeleteView
 from django.views.generic.base import RedirectView
 from django.views.generic.list import ListView
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 
 from blog.models import Post
+from blog.forms import PostForm
 
 # Create your views here.
 
@@ -35,11 +38,13 @@ def redirectToDjango(request):
     return redirect('https://django.com')
 '''
 
+
 class RedirectToDjango(RedirectView):
     url = 'https://django.com'
 
 
-class PostListView(ListView):
+class PostListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    permission_required = 'blog.view_post'
     # model = Post
     context_object_name = 'posts'
     # paginate_by = 2
@@ -50,5 +55,39 @@ class PostListView(ListView):
         return posts
 
 
-class PostDetailView(DetailView):
+class PostDetailView(LoginRequiredMixin, DetailView):
     model = Post
+
+
+'''
+class PostCreateView(FormView):
+    template_name = 'contact.html'
+    form_class = PostForm
+    success_url = '/blog/post'
+
+    def form_valid(self, form):
+        form.save()
+        return super().form_valid(form)
+'''
+
+
+class PostCreateView(LoginRequiredMixin, CreateView):
+    model = Post
+    form_class = PostForm
+    success_url = '/blog/post/'
+
+    def form_valid(self, form):
+        form.instance.author = self.request.user
+        return super().form_valid(form)
+
+
+class PostUpdateView(LoginRequiredMixin, UpdateView):
+
+    model = Post
+    form_class = PostForm
+    success_url = reverse_lazy('blog:post-list')
+
+
+class PostDeleteView(LoginRequiredMixin, DeleteView):
+    model = Post
+    success_url = reverse_lazy('blog:post-list')

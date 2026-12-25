@@ -11,6 +11,8 @@ urlpatterns = [
     # path('cbv-index', views.IndexView.as_view(), name='cbv-view'),
     # path('go-to-django', views.RedirectToDjango.as_view(), name='redirect-to-django'),
     path('post/', views.PostListView.as_view(), name='post-list'),
-    path('post/<int:pk>/', views.PostDetailView.as_view(), name='post-detail')
-
+    path('post/<int:pk>/', views.PostDetailView.as_view(), name='post-detail'),
+    path('post/create/', views.PostCreateView.as_view(), name='post-create'),
+    path('post/<int:pk>/edit', views.PostUpdateView.as_view(), name='post-update'),
+    path('post/<int:pk>/delete', views.PostDeleteView.as_view(), name='post-delete'),
 ]
