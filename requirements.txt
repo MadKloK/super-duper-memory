@@ -1,5 +1,8 @@
 asgiref==3.12.1
 Django==6.1.2
+django-filter==26.2
+djangorestframework==3.18.3
+Markdown==3.11.5
+pillow==13.0.0
+python-decouple==3.8
 sqlparse==0.6.0
-python-decouple
-pillow
