@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://{{web_address}}/blog/api/v1/post/7/
+method: DELETE
+order: 7000

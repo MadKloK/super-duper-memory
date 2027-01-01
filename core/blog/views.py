@@ -19,7 +19,7 @@ def indexView(request):
     return render(request, 'index.html')
 '''
 
-
+'''
 class IndexView(TemplateView):
     """
     A class based view to show index page
@@ -30,7 +30,7 @@ class IndexView(TemplateView):
         context = super().get_context_data(**kwargs)
         context['posts'] = Post.objects.all()
         return context
-
+'''
 
 ''' FBV for redirect
 from django.shortcuts import redirect
@@ -77,7 +77,7 @@ class PostCreateView(LoginRequiredMixin, CreateView):
     success_url = '/blog/post/'
 
     def form_valid(self, form):
-        form.instance.author = self.request.user
+        form.instance.author = self.request.user.profile
         return super().form_valid(form)
 
 

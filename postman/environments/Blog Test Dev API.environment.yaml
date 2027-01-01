@@ -1,0 +1,5 @@
+name: Blog Test Dev API
+values:
+  - key: web_address
+    value: ''
+color: 300

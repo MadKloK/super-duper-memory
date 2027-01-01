@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://{{web_address}}/blog/api/v1/post/
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "author": 1,
+        "title": "api test from postman",
+        "content": "asdf",
+        "category": 2,
+        "status": true,
+        "published_at": "2026-12-30T11:14:53Z"
+    }
+order: 5000

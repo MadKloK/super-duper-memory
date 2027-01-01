@@ -1,0 +1,5 @@
+$kind: http-request
+url: http://{{web_address}}/blog/api/v1/post/3
+method: GET
+examples: .resources/post-detail 3.resources/examples
+order: 4000

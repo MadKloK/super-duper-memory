@@ -8,6 +8,7 @@
 <body>
     <div>
         <h1>these are our posts:</h1>
+        <p><a href="{% url 'blog:post-create' %}">Create new post</a></p>
         {% for post in posts %}
             <p>
                 <a href="{% url 'blog:post-detail' pk=post.id %}"> {{ post.id }} - {{ post.title }} </a>
